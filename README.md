@@ -13,7 +13,7 @@ Notes, tasks and databases in one place. Tessera is a free, native program for W
 
 <p><img src="docs/page.png" height="380" alt="A page on the computer"> <img src="docs/phone.png" height="380" alt="The same page on a phone"></p>
 
-**Contents:** [Install the app](#install-the-app) · [Install the server](#install-the-server) · [Over the internet](#over-the-internet) · [Backup](#backup) · [Update and remove](#update-and-remove) · [Problems](#problems) · [Security](#security) · [Build it yourself](#build-it-yourself)
+**Contents:** [Install the app](#install-the-app) · [Install the server](#install-the-server) · [Over the internet](#over-the-internet) · [Backup](#backup) · [Update and remove](#update-and-remove) · [Problems](#problems) · [Security](#security) · [Build it yourself](#build-it-yourself) · [Support](#support)
 
 ## Install the app
 
@@ -223,6 +223,12 @@ cd tessera
 | `tests` | tests, including ones that use the real windows |
 | `packaging` | makes the packages |
 | `tools/logo.cs` | draws the logo in all sizes |
+
+## Support
+
+Tessera is free. If it helps you, you can buy me a coffee:
+
+<a href="https://buymeacoffee.com/cyberxcyborg"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" height="50" alt="Buy Me a Coffee"></a>
 
 ## Licence
 
