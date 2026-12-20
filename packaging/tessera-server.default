@@ -1,0 +1,11 @@
+# Settings of the Tessera Server. After a change: sudo systemctl restart tessera-server
+
+# Address to listen on. Behind a web server such as Caddy or nginx use http://127.0.0.1:7420
+TESSERA_URL=http://0.0.0.0:7420
+
+# Encrypted without a web server in front: use https://0.0.0.0:7420 above and these PEM files.
+#TESSERA_CERT=/etc/tessera/cert.pem
+#TESSERA_KEY=/etc/tessera/key.pem
+
+# Largest attachment in megabytes
+#TESSERA_MAX_FILE_MB=100

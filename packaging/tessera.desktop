@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Tessera
+Comment=Notes, tasks and databases in one place
+Exec=tessera
+Icon=tessera
+Terminal=false
+Categories=Office;ProjectManagement;
+Keywords=notes;wiki;tasks;kanban;database;
+StartupWMClass=Tessera

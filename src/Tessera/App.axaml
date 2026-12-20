@@ -1,0 +1,74 @@
+<Application xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="using:Tessera.UI" x:Class="Tessera.App" Name="Tessera">
+  <Application.Styles>
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Light" Accent="#0B7A75" />
+        <ColorPaletteResources x:Key="Dark" Accent="#3DB8AF" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
+
+    <Style Selector="Button.flat, Button.side, Button.cell, Button.card, Button.cardlike, Button.primary, Button.danger">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="CornerRadius" Value="5" />
+      <Setter Property="Padding" Value="8,5" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.flat /template/ ContentPresenter, Button.side /template/ ContentPresenter, Button.cell /template/ ContentPresenter">
+      <Setter Property="Transitions"><Transitions /></Setter>
+    </Style>
+    <Style Selector="Button.flat:pointerover /template/ ContentPresenter, Button.flat.active /template/ ContentPresenter"><Setter Property="Background" Value="{x:Static ui:Look.Hover}" /></Style>
+    <Style Selector="Button.flat:pressed /template/ ContentPresenter"><Setter Property="Background" Value="{x:Static ui:Look.Selection}" /></Style>
+    <Style Selector="Button.flat:disabled /template/ ContentPresenter"><Setter Property="Background" Value="Transparent" /><Setter Property="Opacity" Value="0.4" /></Style>
+
+    <Style Selector="Button.side:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="{x:Static ui:Look.SideHover}" /></Style>
+    <Style Selector="Button.side:pressed /template/ ContentPresenter"><Setter Property="Background" Value="{x:Static ui:Look.SideActive}" /></Style>
+
+    <Style Selector="Button.cell">
+      <Setter Property="HorizontalAlignment" Value="Stretch" /><Setter Property="VerticalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" /><Setter Property="CornerRadius" Value="0" /><Setter Property="MinHeight" Value="32" /><Setter Property="Padding" Value="9,5" />
+    </Style>
+    <Style Selector="Button.cell:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="{x:Static ui:Look.Hover}" /></Style>
+
+    <Style Selector="Button.card, Button.cardlike">
+      <Setter Property="Background" Value="{x:Static ui:Look.Raised}" /><Setter Property="BorderBrush" Value="{x:Static ui:Look.Line}" /><Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" /><Setter Property="Padding" Value="0" /><Setter Property="HorizontalContentAlignment" Value="Stretch" /><Setter Property="VerticalContentAlignment" Value="Top" /><Setter Property="ClipToBounds" Value="True" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="Button.cardlike"><Setter Property="Padding" Value="13,10" /></Style>
+    <Style Selector="Button.card:pointerover /template/ ContentPresenter, Button.cardlike:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{x:Static ui:Look.Raised}" /><Setter Property="BorderBrush" Value="{x:Static ui:Look.Accent}" />
+    </Style>
+    <Style Selector="Button.card:pressed /template/ ContentPresenter, Button.cardlike:pressed /template/ ContentPresenter"><Setter Property="Background" Value="{x:Static ui:Look.Sunken}" /></Style>
+
+    <Style Selector="Button.primary"><Setter Property="Background" Value="{x:Static ui:Look.Accent}" /><Setter Property="Padding" Value="12,6" /></Style>
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="{x:Static ui:Look.Accent}" /><Setter Property="Opacity" Value="0.9" /></Style>
+    <Style Selector="Button.danger"><Setter Property="Background" Value="{x:Static ui:Look.Danger}" /><Setter Property="Padding" Value="12,6" /></Style>
+    <Style Selector="Button.danger:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="{x:Static ui:Look.Danger}" /><Setter Property="Opacity" Value="0.9" /></Style>
+
+    <Style Selector="Border.popup">
+      <Setter Property="Background" Value="{x:Static ui:Look.Raised}" /><Setter Property="BorderBrush" Value="{x:Static ui:Look.Line}" /><Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="10" /><Setter Property="BoxShadow" Value="0 8 28 0 #33000000" />
+    </Style>
+    <!-- A popup window ends at the border, so a shadow would be cut off there. -->
+    <Style Selector="Popup Border.popup"><Setter Property="BoxShadow" Value="0 0 0 0 #00000000" /></Style>
+    <Style Selector="Separator"><Setter Property="Background" Value="{x:Static ui:Look.Line}" /></Style>
+    <Style Selector="MenuFlyoutPresenter"><Setter Property="CornerRadius" Value="8" /></Style>
+    <Style Selector="FlyoutPresenter.card"><Setter Property="MaxWidth" Value="700" /><Setter Property="MaxHeight" Value="700" /><Setter Property="Padding" Value="10" /><Setter Property="CornerRadius" Value="10" /></Style>
+    <!-- The stock check box reserves 32 pixels; next to a line of text it has to be as tall as its box. -->
+    <Style Selector="CheckBox.small"><Setter Property="MinWidth" Value="0" /><Setter Property="MinHeight" Value="0" /><Setter Property="Padding" Value="0" /></Style>
+    <Style Selector="CheckBox.small /template/ Grid > Grid"><Setter Property="Height" Value="20" /></Style>
+    <Style Selector="MenuItem"><Setter Property="Padding" Value="10,5" /><Setter Property="MinHeight" Value="28" /></Style>
+
+    <Style Selector="TextBox.title">
+      <Setter Property="FontSize" Value="36" /><Setter Property="FontWeight" Value="Bold" /><Setter Property="Padding" Value="0" /><Setter Property="BorderThickness" Value="0" /><Setter Property="Background" Value="Transparent" /><Setter Property="MinHeight" Value="0" /><Setter Property="Margin" Value="0,4,0,2" />
+      <Setter Property="Foreground" Value="{x:Static ui:Look.Text}" />
+    </Style>
+    <Style Selector="TextBox.title /template/ Border#PART_BorderElement"><Setter Property="Background" Value="Transparent" /><Setter Property="BorderThickness" Value="0" /></Style>
+    <Style Selector="TextBox.title:focus /template/ Border#PART_BorderElement, TextBox.title:pointerover /template/ Border#PART_BorderElement"><Setter Property="Background" Value="Transparent" /><Setter Property="BorderThickness" Value="0" /></Style>
+
+    <Style Selector="ComboBox.quiet"><Setter Property="Background" Value="Transparent" /><Setter Property="BorderThickness" Value="0" /><Setter Property="MinHeight" Value="24" /><Setter Property="Padding" Value="8,2" /><Setter Property="FontSize" Value="12" /></Style>
+  </Application.Styles>
+</Application>

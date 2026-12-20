@@ -1,0 +1,20 @@
+[Unit]
+Description=Tessera Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+EnvironmentFile=-/etc/default/tessera-server
+Environment=TESSERA_DATA=/var/lib/tessera-server
+ExecStart=/opt/tessera-server/tessera-server
+DynamicUser=yes
+StateDirectory=tessera-server
+StateDirectoryMode=0700
+Restart=on-failure
+ProtectHome=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The Android app is the desktop program's source code with another start. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>26</SupportedOSPlatformVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Pictures are found under avares://Tessera, as on computers. -->
+    <AssemblyName>Tessera</AssemblyName>
+    <RootNamespace>Tessera</RootNamespace>
+    <ApplicationId>app.tessera.notes</ApplicationId>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
+    <Version>1.0.0</Version>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <RuntimeIdentifiers>android-arm64;android-x64</RuntimeIdentifiers>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Tessera/**/*.cs" Exclude="../Tessera/bin/**;../Tessera/obj/**;../Tessera/Program.cs" LinkBase="Shared" />
+    <AvaloniaXaml Include="../Tessera/App.axaml" Link="App.axaml" />
+    <AvaloniaResource Include="../Tessera/Assets/**" Link="Assets/%(RecursiveDir)%(Filename)%(Extension)" />
+    <AvaloniaResource Include="Fonts/NotoColorEmoji.ttf" />
+    <AndroidAsset Include="$(Licenses)" Condition="'$(Licenses)' != ''" LogicalName="LICENSES.txt" Link="Assets/LICENSES.txt" />
+    <Using Include="Tessera.Model.Page" Alias="Page" />
+    <Using Remove="Android.App" />
+    <Using Remove="Android.Widget" />
+    <Using Remove="Android.OS.Bundle" />
+    <PackageReference Include="Avalonia" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Android" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.2" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.*" />
+  </ItemGroup>
+</Project>
