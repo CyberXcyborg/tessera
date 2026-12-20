@@ -2,6 +2,8 @@
 
 Notes, tasks and databases in one place. Tessera is a free, native program for Windows, macOS, Linux and Android. It works without internet and without an account. If you want to use it on several devices or with other people, you run your own small server: no cloud, no subscription.
 
+**Website:** [cyberxcyborg.github.io/tessera](https://cyberxcyborg.github.io/tessera/)
+
 ![A board with projects](docs/database.png)
 
 - **Pages** inside pages, with cover, symbol, comments, earlier versions and trash

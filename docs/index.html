@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Tessera: notes, tasks and databases</title>
+<meta name="description" content="Notes, tasks and databases in one place. Free, offline and without an account, for Windows, macOS, Linux and Android.">
+<meta property="og:title" content="Tessera">
+<meta property="og:description" content="Notes, tasks and databases in one place. Free, offline and without an account.">
+<meta property="og:image" content="https://cyberxcyborg.github.io/tessera/banner.png">
+<meta property="og:url" content="https://cyberxcyborg.github.io/tessera/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<style>
+:root{--ink:#151B28;--teal:#3DB8AF;--sun:#FFC145;--coral:#FF6B4A;--mist:#E7ECF2}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{background:#fff;color:var(--ink);font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+h1,h2,h3{line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,60px)}
+h2{font-size:clamp(30px,3.6vw,44px)}
+h3{font-size:clamp(23px,2.2vw,29px)}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.in{max-width:1200px;margin:auto}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:10px 24px;border-radius:12px;background:var(--ink);color:#fff;font-weight:650;text-decoration:none}
+.btn:hover{background:#2A3448}
+.plain{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.plain:hover{background:var(--ink);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+
+.hero{background:var(--teal);padding-top:20px;padding-bottom:0;overflow:clip}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:550}
+nav a:hover{text-decoration:underline}
+nav .logo{gap:11px;font-size:23px;font-weight:750;letter-spacing:-.03em;margin-right:auto}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,60px);align-items:center;padding-top:clamp(32px,5vw,64px)}
+.top>div:first-child{padding-bottom:clamp(36px,6vw,84px)}
+.top p{font-size:19px;margin:20px 0 28px;max-width:34em}
+.top small{display:block;margin-top:18px;font-size:15px}
+.shots{position:relative;align-self:end;margin-right:-14vw}
+.shots img:first-child{border-radius:14px 14px 0 0;box-shadow:0 24px 60px #0b2b2e66;width:100%}
+.shots img:last-child{position:absolute;left:-5%;bottom:-7%;width:25%;border-radius:20px;border:5px solid var(--ink);box-shadow:0 18px 40px #0b2b2e80}
+
+.tiles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;margin-top:40px}
+.tile{border-radius:26px;padding:clamp(24px,3vw,38px);overflow:clip;display:flex;flex-direction:column}
+.tile p{margin-top:12px;max-width:34em}
+.tile img{margin-top:auto;border-radius:12px 12px 0 0;margin-bottom:-60px;box-shadow:0 14px 34px #151b2840}
+.gap{height:28px;flex:none}
+.views{grid-column:span 7;background:var(--sun)}
+.blocks{grid-column:span 5;background:var(--coral)}
+.off{grid-column:span 5;background:var(--mist)}
+.night{grid-column:span 7;background:var(--ink);color:#fff}
+.team{grid-column:span 6;background:var(--teal)}
+.move{grid-column:span 6;background:var(--mist)}
+
+.get{background:var(--mist)}
+.list{list-style:none;padding:0;margin-top:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.list li{background:#fff;border-radius:18px;padding:22px 24px}
+.list b{font-size:20px;letter-spacing:-.01em}
+.list p{font-size:15.5px;margin:4px 0 12px}
+.list a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:10px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:15.5px}
+.list a:hover{background:#2A3448}
+.note{margin-top:24px;max-width:46em}
+
+.own{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px)}
+.own p{margin:16px 0 26px}
+ol{padding-left:1.3em;display:grid;gap:18px}
+li::marker{font-weight:700}
+pre{margin-top:8px;background:var(--ink);color:#fff;border-radius:12px;padding:16px 18px;overflow-x:auto;font:14.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+.cup{background:var(--sun)}
+.cup .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.cup p{margin-top:10px;max-width:36em}
+footer.band{background:var(--ink);color:#fff;font-size:15px;padding-block:32px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 28px}
+footer span{margin-right:auto}
+
+@media(max-width:860px){
+ .top,.own{grid-template-columns:minmax(0,1fr)}
+ .top>div:first-child{padding-bottom:0}
+ .shots{margin-left:8%}
+ .tile{grid-column:1/-1}
+}
+@media(max-width:600px){
+ nav a:not(.logo):not(.keep){display:none}
+ .list{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="in">
+ <nav>
+  <a class="logo" href="#"><svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="23" fill="#151B28"/><rect x="20" y="20" width="28" height="28" rx="5" fill="#3DB8AF"/><rect x="20" y="52" width="28" height="28" rx="5" fill="#FFC145"/><rect x="52" y="52" width="28" height="28" rx="5" fill="#E7ECF2"/><rect x="56" y="15" width="28" height="28" rx="5" fill="#FF6B4A" transform="rotate(18 70 29)"/></svg>Tessera</a>
+  <a href="#features">Features</a>
+  <a href="#download">Download</a>
+  <a href="#server">Server</a>
+  <a class="keep" href="https://github.com/CyberXcyborg/tessera">GitHub</a>
+ </nav>
+ <div class="top">
+  <div>
+   <h1>Notes, tasks and databases in one place</h1>
+   <p>Tessera is a free, native program for your computer and phone. It works without internet and without an account.</p>
+   <div class="row"><a class="btn" href="#download">Download Tessera</a><a class="btn plain" href="https://buymeacoffee.com/cyberxcyborg">Buy me a coffee</a></div>
+   <small>Windows, macOS, Linux and Android. Open source.</small>
+  </div>
+  <div class="shots"><img src="database.png" width="1280" height="820" alt="Tessera on a computer, showing projects on a board"><img src="phone.png" width="390" height="780" alt="Tessera on a phone"></div>
+ </div>
+</div></header>
+
+<main>
+<section class="band" id="features"><div class="in">
+ <h2>Put your pages together like a mosaic</h2>
+ <div class="tiles">
+  <article class="tile views"><h3>One database, seven views</h3><p>See the same entries as a table, board, list, gallery, calendar, timeline or chart. Filters, sorting, relations, rollups and formulas are included.</p><div class="gap"></div><img src="calendar.png" width="945" height="500" loading="lazy" alt="Projects in a calendar"></article>
+  <article class="tile blocks"><h3>Press / for every kind of block</h3><p>Headings, to-dos, toggles, tables, columns, code, pictures, files and more.</p><div class="gap"></div><img src="blocks.png" width="440" height="360" loading="lazy" alt="The menu with all kinds of blocks"></article>
+  <article class="tile off"><h3>Your notes stay with you</h3><p>They are saved in a file on your own device. There is no cloud, no subscription and no sign-up.</p><div class="gap"></div><img src="gallery.png" width="755" height="475" loading="lazy" alt="Projects in a gallery"></article>
+  <article class="tile night"><h3>Easy on the eyes at night</h3><p>Dark colours for the whole program, with tabs and a search across everything.</p><div class="gap"></div><img src="dark.png" width="1120" height="520" loading="lazy" alt="A board in dark colours"></article>
+  <article class="tile team"><h3>Work together on your own server</h3><p>Changes by others appear while you look at the page. You can keep writing offline, and Tessera sends it later.</p></article>
+  <article class="tile move"><h3>Bring your notes, take them with you</h3><p>Import Markdown, text, CSV and ZIP files, including an export from Notion. Export as Markdown, CSV or HTML.</p></article>
+ </div>
+</div></section>
+
+<!-- shortcut: the links name version 1.0.0; change them with every release. -->
+<section class="band get" id="download"><div class="in">
+ <h2>Download Tessera 1.0.0</h2>
+ <ul class="list">
+  <li><b>Windows</b><p>Windows 10 or 11. Unpack it and start Tessera.exe.</p><div class="row"><a href="https://github.com/CyberXcyborg/tessera/releases/download/v1.0.0/Tessera-1.0.0-windows-x64.zip">Download ZIP, 62 MB</a></div></li>
+  <li><b>Mac</b><p>macOS 12 or newer. Drag Tessera into Applications.</p><div class="row"><a href="https://github.com/CyberXcyborg/tessera/releases/download/v1.0.0/Tessera-1.0.0-mac-apple-silicon.dmg">M chip, 61 MB</a><a href="https://github.com/CyberXcyborg/tessera/releases/download/v1.0.0/Tessera-1.0.0-mac-intel.dmg">Intel, 63 MB</a></div></li>
+  <li><b>Linux</b><p>A package for Ubuntu and Debian, or an archive for other systems.</p><div class="row"><a href="https://github.com/CyberXcyborg/tessera/releases/download/v1.0.0/tessera_1.0.0_amd64.deb">DEB, 40 MB</a><a href="https://github.com/CyberXcyborg/tessera/releases/download/v1.0.0/Tessera-1.0.0-linux-amd64.tar.gz">tar.gz, 54 MB</a></div></li>
+  <li><b>Android</b><p>Android 8 or newer. Open the file and allow the installation.</p><div class="row"><a href="https://github.com/CyberXcyborg/tessera/releases/download/v1.0.0/Tessera-1.0.0-android.apk">Download APK, 31 MB</a></div></li>
+ </ul>
+ <p class="note">Windows and macOS show a warning at the first start, because the programs are not signed with a paid certificate. <a href="https://github.com/CyberXcyborg/tessera#install-the-app">This is how you open it anyway</a>. ARM versions and the server are with <a href="https://github.com/CyberXcyborg/tessera/releases/latest">all files on GitHub</a>.</p>
+</div></section>
+
+<section class="band" id="server"><div class="in own">
+ <div><h2>Several devices? Run your own server</h2><p>You only need it to share notes between devices or with other people. An old PC, a Raspberry Pi with a 64-bit system or a small rented server is enough.</p><a class="btn" href="https://github.com/CyberXcyborg/tessera#install-the-server">Read the full guide</a></div>
+ <ol>
+  <li>Install it on Debian 12 or Ubuntu 22.04, or newer:<pre tabindex="0">wget https://github.com/CyberXcyborg/tessera/releases/download/v1.0.0/tessera-server_1.0.0_amd64.deb
+sudo apt install ./tessera-server_1.0.0_amd64.deb</pre></li>
+  <li>Get the setup code:<pre tabindex="0">sudo journalctl -u tessera-server | grep "setup code" | tail -1</pre></li>
+  <li>In the app, open Settings, then Team, then “Share this workspace…”. Enter the address of the server and the code.</li>
+ </ol>
+</div></section>
+
+<section class="band cup"><div class="in">
+ <div><h2>Tessera is free. Coffee is not.</h2><p>If Tessera helps you, you can support the work on it with a coffee.</p></div>
+ <a class="btn" href="https://buymeacoffee.com/cyberxcyborg">Buy me a coffee</a>
+</div></section>
+</main>
+
+<footer class="band"><div class="in">
+ <span>Tessera is an independent project, not affiliated with Notion.</span>
+ <a href="https://github.com/CyberXcyborg/tessera">Source code</a>
+ <a href="https://github.com/CyberXcyborg/tessera/issues">Report a problem</a>
+ <a href="https://github.com/CyberXcyborg/tessera/blob/main/LICENSE">MIT licence</a>
+</div></footer>
+</body>
+</html>
