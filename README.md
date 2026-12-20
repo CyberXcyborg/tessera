@@ -1,5 +1,4 @@
-<p align="center"><img src="packaging/icons/tessera-128.png" width="96" alt=""></p>
-<h1 align="center">Tessera</h1>
+<h1><img src="docs/banner.png" alt="Tessera: notes, tasks and databases in one place"></h1>
 
 Notes, tasks and databases in one place. Tessera is a free, native program for Windows, macOS, Linux and Android. It works without internet and without an account. If you want to use it on several devices or with other people, you run your own small server: no cloud, no subscription.
 

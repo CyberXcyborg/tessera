@@ -120,7 +120,7 @@ def android():
     out = WORK / "android"
     (WORK / "LICENSES.txt").parent.mkdir(exist_ok=True)
     (WORK / "LICENSES.txt").write_bytes(LICENSES)
-    subprocess.run(["dotnet", "publish", ROOT / "src" / "Tessera.Android", "-c", "Release", "-r", "android-arm64", "-p:RuntimeIdentifiers=android-arm64", "-o", out, "-nologo", "-v", "q", f"-p:Licenses={WORK / 'LICENSES.txt'}", "-p:AndroidKeyStore=true", f"-p:AndroidSigningKeyStore={key}",
+    subprocess.run(["dotnet", "publish", ROOT / "src" / "Tessera.Android", "-c", "Release", "-r", "android-arm64", "-p:RuntimeIdentifiers=android-arm64", "-o", out, "-p:DebugType=none", "-nologo", "-v", "q", f"-p:Licenses={WORK / 'LICENSES.txt'}", "-p:AndroidKeyStore=true", f"-p:AndroidSigningKeyStore={key}",
                     "-p:AndroidSigningKeyAlias=tessera", "-p:AndroidSigningStorePass=env:TESSERA_KEY", "-p:AndroidSigningKeyPass=env:TESSERA_KEY"], check=True, env={**os.environ, "TESSERA_KEY": password.read_text()})
     apk = next(out.glob("*-Signed.apk"))
     # After a failed run the build can hand out an unsigned file under this name.
